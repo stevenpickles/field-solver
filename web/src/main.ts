@@ -22,6 +22,7 @@ import {
   toUnit,
   type LengthUnit,
 } from "./format";
+import { installControlsDrawer, wideViewportQuery } from "./layout";
 import { renderCrossSection } from "./render/crossSection";
 import { renderStackupElevation } from "./render/stackupElevation";
 
@@ -110,6 +111,10 @@ function query<T extends HTMLElement>(selector: string): T {
 
 app.innerHTML = `
   <header class="app-header">
+    <button type="button" class="drawer-toggle" id="controls-toggle"
+            aria-controls="controls" aria-expanded="false" hidden>
+      Controls
+    </button>
     <div>
       <h1>fieldsolver</h1>
       <p class="subtitle">cross-section viewer &mdash; visualizer V1</p>
@@ -117,8 +122,13 @@ app.innerHTML = `
     <div class="version" id="version">connecting&hellip;</div>
   </header>
 
+  <div class="backdrop" id="controls-backdrop" hidden></div>
+
   <div class="layout">
-    <aside class="controls" id="controls">
+    <aside class="controls" id="controls" aria-label="Controls">
+      <button type="button" class="drawer-dismiss" id="controls-dismiss" hidden>
+        Done
+      </button>
       <section>
         <h2>Board</h2>
         <label>Stackup file
@@ -622,6 +632,21 @@ async function loadStackup(): Promise<void> {
 // Wiring
 // ================================================================================
 
+/**
+ * Below the sidebar breakpoint the controls become an overlay drawer, so the
+ * drawing keeps the viewport instead of sitting under a screen-height column of
+ * form fields. Above it this is inert and the sidebar behaves as it always has.
+ */
+const controlsDrawer = installControlsDrawer(
+  {
+    toggle: query("#controls-toggle"),
+    drawer: query("#controls"),
+    backdrop: query("#controls-backdrop"),
+    dismiss: query("#controls-dismiss"),
+  },
+  wideViewportQuery(),
+);
+
 function bindNumber(
   selector: string,
   read: () => number | null,
@@ -657,7 +682,12 @@ query<HTMLInputElement>("#path").addEventListener("input", (event) => {
   state.path = (event.target as HTMLInputElement).value;
   query<HTMLButtonElement>("#load").disabled = !state.path.trim();
 });
-query("#load").addEventListener("click", () => void loadStackup());
+query("#load").addEventListener("click", () => {
+  // A load is precisely the moment you want to see the board, and on a narrow
+  // viewport the drawer is covering it. No-op when the sidebar is permanent.
+  controlsDrawer.close();
+  void loadStackup();
+});
 
 query<HTMLSelectElement>("#structure").addEventListener("change", (event) => {
   state.structure = (event.target as HTMLSelectElement).value as Structure;

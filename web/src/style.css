@@ -61,11 +61,58 @@ body {
 .version { color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
 
 .layout { display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 0; align-items: start; }
-@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
 
 .controls {
   padding: 1rem 1.1rem; border-right: 1px solid var(--border);
   position: sticky; top: 0; max-height: 100vh; overflow-y: auto;
+}
+
+/* The drawer chrome only exists below the breakpoint; `layout.ts` unhides it there.
+   Both need `width: auto` to escape the full-width `button` rule further down. */
+.drawer-toggle, .drawer-dismiss { width: auto; padding: 0.35rem 0.8rem; font-size: 0.82rem; }
+.drawer-toggle { align-self: center; }
+.drawer-dismiss { display: block; margin: 0 0 1rem auto; }
+.backdrop { display: none; }
+
+/* --- narrow viewports --------------------------------------------------------
+   The controls become an overlay drawer rather than a single stacked column. The
+   previous rule collapsed the grid to one column while `.controls` kept
+   `position: sticky` and `max-height: 100vh`, which left a viewport-height wall of
+   form fields above the drawing -- you scrolled past every control before seeing
+   any picture, on the one view the tool exists to show. */
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+
+  .controls {
+    position: fixed; z-index: 20; top: 0; left: 0; bottom: 0;
+    width: min(20rem, 86vw); max-height: none;
+    /* dvh so an on-screen keyboard or mobile URL bar cannot push the last field
+       below the fold; vh first for browsers without dvh. */
+    height: 100vh; height: 100dvh;
+    background: var(--bg); border-right: 1px solid var(--border);
+    box-shadow: 0 0 2rem rgb(0 0 0 / 0.28);
+    transform: translateX(-100%);
+    transition: transform 180ms ease;
+  }
+  .controls.open { transform: translateX(0); }
+
+  /* Kept in the layout and faded rather than toggled through `display: none`, which
+     would skip the transition. `pointer-events` is what makes it click-through while
+     closed, so it never has to be taken out of the page to be harmless. */
+  .backdrop {
+    display: block; position: fixed; inset: 0; z-index: 10;
+    background: rgb(0 0 0 / 0.45);
+    opacity: 0; pointer-events: none; transition: opacity 180ms ease;
+  }
+  .backdrop.open { opacity: 1; pointer-events: auto; }
+
+  /* Stops the page behind the drawer scrolling under the user's finger. */
+  body.drawer-open { overflow: hidden; }
+}
+
+/* Sliding a panel is decoration, not information -- honour the preference. */
+@media (prefers-reduced-motion: reduce) {
+  .controls, .backdrop { transition: none; }
 }
 .controls section { margin-bottom: 1.5rem; }
 .controls h2 {

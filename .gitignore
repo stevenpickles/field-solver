@@ -27,13 +27,13 @@ htmlcov/
 *.msh
 *.geo_unrolled
 
-# Plots and meshes dumped while debugging a solve. The figures that belong to the
-# project live in docs/ and are added explicitly.
-*.png
-*.pdf
-*.svg
-!docs/**/*.png
-!docs/**/*.svg
+# Plots dumped at the repo root while debugging a solve. Anchored to the root
+# deliberately: a blanket *.png/*.svg would silently swallow a static asset added
+# under web/, or a figure added to docs/, and the loss would not be visible in a
+# diff.
+/*.png
+/*.pdf
+/*.svg
 
 # Editors / OS
 .vscode/
