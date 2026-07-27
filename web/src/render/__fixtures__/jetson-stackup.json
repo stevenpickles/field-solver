@@ -1,0 +1,204 @@
+{
+  "name": "jetson-orin-baseboard",
+  "total_thickness": 0.0016200000000000001,
+  "copper_count": 8,
+  "layers": [
+    {
+      "name": "F.Mask",
+      "kind": "soldermask",
+      "is_metal": false,
+      "thickness": 1e-05,
+      "y_bottom": 0.0016100000000000005,
+      "y_top": 0.0016200000000000006,
+      "dk": 3.5,
+      "df": 0.0,
+      "material": null
+    },
+    {
+      "name": "F.Cu",
+      "kind": "copper",
+      "is_metal": true,
+      "thickness": 3.5000000000000004e-05,
+      "y_bottom": 0.0015750000000000004,
+      "y_top": 0.0016100000000000005,
+      "dk": null,
+      "df": null,
+      "material": "gold 0.1 um / electroless Ni-P (high phosphorus) 5 um / annealed copper (semi-infinite)"
+    },
+    {
+      "name": "dielectric 1",
+      "kind": "prepreg",
+      "is_metal": false,
+      "thickness": 0.00012,
+      "y_bottom": 0.0014550000000000003,
+      "y_top": 0.0015750000000000004,
+      "dk": 4.3,
+      "df": 0.02,
+      "material": null
+    },
+    {
+      "name": "In1.Cu",
+      "kind": "copper",
+      "is_metal": true,
+      "thickness": 3.5000000000000004e-05,
+      "y_bottom": 0.0014200000000000003,
+      "y_top": 0.0014550000000000003,
+      "dk": null,
+      "df": null,
+      "material": "annealed copper"
+    },
+    {
+      "name": "dielectric 2",
+      "kind": "core",
+      "is_metal": false,
+      "thickness": 0.0002,
+      "y_bottom": 0.0012200000000000002,
+      "y_top": 0.0014200000000000003,
+      "dk": 4.39,
+      "df": 0.02,
+      "material": null
+    },
+    {
+      "name": "In2.Cu",
+      "kind": "copper",
+      "is_metal": true,
+      "thickness": 3.5000000000000004e-05,
+      "y_bottom": 0.001185,
+      "y_top": 0.0012200000000000002,
+      "dk": null,
+      "df": null,
+      "material": "annealed copper"
+    },
+    {
+      "name": "dielectric 3",
+      "kind": "prepreg",
+      "is_metal": false,
+      "thickness": 0.00024,
+      "y_bottom": 0.000945,
+      "y_top": 0.001185,
+      "dk": 4.39,
+      "df": 0.02,
+      "material": null
+    },
+    {
+      "name": "In3.Cu",
+      "kind": "copper",
+      "is_metal": true,
+      "thickness": 3.5000000000000004e-05,
+      "y_bottom": 0.00091,
+      "y_top": 0.000945,
+      "dk": null,
+      "df": null,
+      "material": "annealed copper"
+    },
+    {
+      "name": "dielectric 4",
+      "kind": "core",
+      "is_metal": false,
+      "thickness": 0.0002,
+      "y_bottom": 0.00071,
+      "y_top": 0.00091,
+      "dk": 4.39,
+      "df": 0.02,
+      "material": null
+    },
+    {
+      "name": "In4.Cu",
+      "kind": "copper",
+      "is_metal": true,
+      "thickness": 3.5000000000000004e-05,
+      "y_bottom": 0.000675,
+      "y_top": 0.00071,
+      "dk": null,
+      "df": null,
+      "material": "annealed copper"
+    },
+    {
+      "name": "dielectric 5",
+      "kind": "prepreg",
+      "is_metal": false,
+      "thickness": 0.00024,
+      "y_bottom": 0.000435,
+      "y_top": 0.000675,
+      "dk": 4.39,
+      "df": 0.02,
+      "material": null
+    },
+    {
+      "name": "In5.Cu",
+      "kind": "copper",
+      "is_metal": true,
+      "thickness": 3.5000000000000004e-05,
+      "y_bottom": 0.0004,
+      "y_top": 0.000435,
+      "dk": null,
+      "df": null,
+      "material": "annealed copper"
+    },
+    {
+      "name": "dielectric 6",
+      "kind": "core",
+      "is_metal": false,
+      "thickness": 0.0002,
+      "y_bottom": 0.0002,
+      "y_top": 0.0004,
+      "dk": 4.39,
+      "df": 0.02,
+      "material": null
+    },
+    {
+      "name": "In6.Cu",
+      "kind": "copper",
+      "is_metal": true,
+      "thickness": 3.5000000000000004e-05,
+      "y_bottom": 0.000165,
+      "y_top": 0.0002,
+      "dk": null,
+      "df": null,
+      "material": "annealed copper"
+    },
+    {
+      "name": "dielectric 7",
+      "kind": "prepreg",
+      "is_metal": false,
+      "thickness": 0.00012,
+      "y_bottom": 4.5e-05,
+      "y_top": 0.000165,
+      "dk": 4.3,
+      "df": 0.02,
+      "material": null
+    },
+    {
+      "name": "B.Cu",
+      "kind": "copper",
+      "is_metal": true,
+      "thickness": 3.5000000000000004e-05,
+      "y_bottom": 1e-05,
+      "y_top": 4.5e-05,
+      "dk": null,
+      "df": null,
+      "material": "gold 0.1 um / electroless Ni-P (high phosphorus) 5 um / annealed copper (semi-infinite)"
+    },
+    {
+      "name": "B.Mask",
+      "kind": "soldermask",
+      "is_metal": false,
+      "thickness": 1e-05,
+      "y_bottom": 0.0,
+      "y_top": 1e-05,
+      "dk": 3.5,
+      "df": 0.0,
+      "material": null
+    }
+  ],
+  "notes": [
+    "dielectric 3: 2 plies summed to 0.2400 mm",
+    "dielectric 5: 2 plies summed to 0.2400 mm",
+    "loss tangent absent or zero on 2 layer(s) (F.Mask, B.Mask); dielectric loss will be UNDER-predicted, and above a few GHz it is usually the dominant term",
+    "no epsilon_r on 2 layer(s) (F.Mask, B.Mask); a generic default was substituted",
+    "Dk/Df interpreted as specified at 1 GHz and converted to a causal Djordjevic-Sarkar model; KiCad records no frequency",
+    "materials imported as isotropic; KiCad has no anisotropy field, but real woven-glass laminate has in-plane Dk some 5-15% above through-thickness",
+    "copper imported as smooth; KiCad has no roughness field, and roughness dominates conductor loss above ~5 GHz",
+    "copper_finish 'ENIG': ENIG plating applied to outer layers"
+  ]
+}

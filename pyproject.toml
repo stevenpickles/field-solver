@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fieldsolver"
+version = "0.1.0"
+description = "First-principles 3D field solver for PCB controlled-impedance extraction"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "Steven Pickles" }]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "gmsh>=4.12",          # 2D/3D meshing; LGPL, permitted by the licensing decision
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.8"]
+altium = ["olefile>=0.47"]          # reading .PcbDoc OLE compound documents
+dev = ["pytest>=7.4", "matplotlib>=3.8", "olefile>=0.47", "sympy>=1.12"]
+
+# Console script is deliberately absent until fieldsolver.cli exists (Phase 5).
+# Declaring it early puts a `fieldsolver` command on PATH that fails on import.
+# [project.scripts]
+# fieldsolver = "fieldsolver.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+# src is collected too, so that the doctests embedded in the solver modules are
+# executed as tests. A worked example in a docstring that has silently gone stale
+# is worse than no example at all.
+testpaths = ["tests", "src"]
+addopts = "--doctest-modules"
+pythonpath = ["src", "."]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+]
+filterwarnings = ["error::RuntimeWarning"]

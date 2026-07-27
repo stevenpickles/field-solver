@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+
+# Packaging / editable install
+build/
+dist/
+*.egg-info/
+src/*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Test and type-check caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Gmsh writes these next to whatever invoked it.
+*.msh
+*.geo_unrolled
+
+# Plots and meshes dumped while debugging a solve. The figures that belong to the
+# project live in docs/ and are added explicitly.
+*.png
+*.pdf
+*.svg
+!docs/**/*.png
+!docs/**/*.svg
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Claude Code: settings.json is shared, settings.local.json is per-machine.
+.claude/settings.local.json
+
+# The frontend has its own .gitignore for node_modules/ and dist/.
+#
+# Note that tests/regression/goldens.json is *not* ignored. It is a recorded
+# output, but it is the regression corpus and has to be versioned for the diff
+# to mean anything -- see the note in README.md about reading that diff before
+# committing it.
