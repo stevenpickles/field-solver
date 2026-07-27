@@ -1,0 +1,159 @@
+/* Cross-section viewer styling.
+   Theme-aware: the drawing must be legible in light and dark, since a cross-section
+   is usually read next to a CAD tool in whichever theme the user already has. */
+
+:root {
+  --bg: #ffffff;
+  --panel: #f7f7f8;
+  --border: #d9d9de;
+  --text: #17171a;
+  --muted: #62626b;
+  --accent: #b4530a;
+  --grid: #e6e6ea;
+  --error-bg: #fdecea;
+  --error-border: #e0a3a0;
+  --warn-bg: #fff6e0;
+  --warn-border: #e3c680;
+  --note-bg: #eef3fa;
+  --note-border: #a9c1e0;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16161a;
+    --panel: #1e1e23;
+    --border: #33333c;
+    --text: #ececf0;
+    --muted: #9a9aa5;
+    --accent: #e08a3c;
+    --grid: #2a2a32;
+    --error-bg: #3a1f1e;
+    --error-border: #8a4a46;
+    --warn-bg: #392f16;
+    --warn-border: #8a7433;
+    --note-bg: #1c2733;
+    --note-border: #3f5c7a;
+  }
+}
+
+* { box-sizing: border-box; }
+
+/* The `hidden` attribute must win over the display rules below. Without this,
+   `.controls label { display: block }` overrides it and conditional fields stay
+   visible for structures they do not apply to. */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.app-header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 1rem; padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+.app-header h1 { margin: 0; font-size: 1.15rem; letter-spacing: -0.01em; }
+.subtitle { margin: 0; color: var(--muted); font-size: 0.82rem; }
+.version { color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+
+.layout { display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 0; align-items: start; }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+.controls {
+  padding: 1rem 1.1rem; border-right: 1px solid var(--border);
+  position: sticky; top: 0; max-height: 100vh; overflow-y: auto;
+}
+.controls section { margin-bottom: 1.5rem; }
+.controls h2 {
+  margin: 0 0 0.6rem; font-size: 0.72rem; text-transform: uppercase;
+  letter-spacing: 0.09em; color: var(--muted);
+}
+.controls label { display: block; margin-bottom: 0.7rem; font-size: 0.84rem; }
+.controls label.checkbox { display: flex; align-items: center; gap: 0.45rem; }
+.controls input[type="text"], .controls input[type="number"], .controls select {
+  width: 100%; margin-top: 0.25rem; padding: 0.4rem 0.5rem;
+  background: var(--panel); color: var(--text);
+  border: 1px solid var(--border); border-radius: 5px; font: inherit; font-size: 0.86rem;
+}
+.controls input[type="range"] { width: 100%; margin-top: 0.35rem; accent-color: var(--accent); }
+.controls .row { display: flex; align-items: center; gap: 0.4rem; }
+.controls .row input { flex: 1; }
+.controls .unit { color: var(--muted); font-size: 0.8rem; min-width: 2.2em; }
+.controls output { display: block; color: var(--muted); font-size: 0.78rem; margin-top: 0.15rem; font-variant-numeric: tabular-nums; }
+.hint { margin: -0.35rem 0 0.8rem; color: var(--muted); font-size: 0.75rem; }
+.hint code { font-size: 0.95em; }
+
+button {
+  width: 100%; padding: 0.5rem 0.75rem; font: inherit; font-weight: 550;
+  border-radius: 5px; border: 1px solid var(--border);
+  background: var(--panel); color: var(--text); cursor: pointer;
+}
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.content { padding: 1rem 1.25rem 3rem; min-width: 0; }
+.panel {
+  margin-bottom: 1.25rem; padding: 1rem;
+  border: 1px solid var(--border); border-radius: 7px; background: var(--panel);
+}
+.panel h2 { margin: 0 0 0.75rem; font-size: 0.95rem; }
+
+.canvas { width: 100%; overflow: auto; background: var(--bg); border-radius: 5px; min-height: 240px; }
+.cross-section-svg { display: block; color: var(--muted); }
+.svg-label { font: 10px/1 system-ui, sans-serif; fill: currentColor; }
+.grid-line { stroke: var(--grid); stroke-width: 0.5; }
+.dimension-line { stroke: var(--muted); stroke-width: 0.8; stroke-dasharray: 3 2; }
+.conductor { transition: filter 120ms; }
+.conductor:hover { filter: brightness(1.15); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.6rem; font-size: 0.78rem; color: var(--muted); }
+.legend-item { display: inline-flex; align-items: center; gap: 0.4rem; }
+.legend-item i { width: 0.85rem; height: 0.85rem; border-radius: 2px; display: inline-block; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-bottom: 0.9rem; }
+th, td { text-align: left; padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.metal td:first-child { font-weight: 600; color: var(--accent); }
+tr.flag { background: var(--warn-bg); }
+.table-caption { margin: 0 0 0.5rem; color: var(--muted); font-size: 0.8rem; }
+.empty { color: var(--muted); font-style: italic; margin: 0.5rem 0; }
+
+.message { margin-bottom: 0.75rem; padding: 0.65rem 0.85rem; border-radius: 6px; border: 1px solid; font-size: 0.82rem; }
+.message strong { display: block; margin-bottom: 0.25rem; }
+.message ul { margin: 0.35rem 0 0; padding-left: 1.15rem; }
+.message li { margin-bottom: 0.25rem; }
+.message p { margin: 0; }
+.message.error { background: var(--error-bg); border-color: var(--error-border); }
+.message.warn { background: var(--warn-bg); border-color: var(--warn-border); }
+.message.note { background: var(--note-bg); border-color: var(--note-border); padding: 0.55rem 0.85rem; }
+.message.note summary { cursor: pointer; font-weight: 550; }
+
+/* --- view toggle ------------------------------------------------------------- */
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.35rem; }
+.panel-head h2 { margin: 0; }
+.panel-note { margin: 0 0 0.75rem; color: var(--muted); font-size: 0.78rem; max-width: 70ch; }
+
+.segmented { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.segmented button {
+  width: auto; padding: 0.3rem 0.7rem; font-size: 0.8rem; font-weight: 500;
+  border: none; border-radius: 0; background: transparent; color: var(--muted);
+}
+.segmented button + button { border-left: 1px solid var(--border); }
+.segmented button.active { background: var(--accent); color: #fff; }
+.segmented button:disabled { opacity: 0.45; }
+
+/* --- stackup elevation ------------------------------------------------------- */
+.stackup-elevation-svg { display: block; color: var(--muted); margin: 0 auto; }
+.stackup-elevation-svg .leader { fill: none; stroke: var(--border); stroke-width: 0.8; }
+.stackup-elevation-svg .metal-label { font-weight: 600; fill: var(--accent); }
+.stackup-elevation-svg .caveat { font-style: italic; }
+.stackup-elevation-svg .band { transition: filter 120ms; }
+.stackup-elevation-svg .band.selectable { cursor: pointer; }
+.stackup-elevation-svg .band.selectable:hover { filter: brightness(1.2); }
+
+.legend-hint { color: var(--muted); font-style: italic; }

@@ -1,0 +1,112 @@
+{
+  "name": "comms-v4",
+  "total_thickness": 0.00152698196,
+  "copper_count": 4,
+  "layers": [
+    {
+      "name": "Top Solder Resist",
+      "kind": "soldermask",
+      "is_metal": false,
+      "thickness": 1.27e-05,
+      "y_bottom": 0.0015142819600000002,
+      "y_top": 0.0015269819600000002,
+      "dk": 4.2,
+      "df": 0.0,
+      "material": null
+    },
+    {
+      "name": "L1-SIG",
+      "kind": "copper",
+      "is_metal": true,
+      "thickness": 3.8100000000000005e-05,
+      "y_bottom": 0.00147618196,
+      "y_top": 0.0015142819600000002,
+      "dk": null,
+      "df": null,
+      "material": "annealed copper"
+    },
+    {
+      "name": "L1-SIG/L2-GND FR370HR (2x106)",
+      "kind": "prepreg",
+      "is_metal": false,
+      "thickness": 0.00011556999999999999,
+      "y_bottom": 0.0013606119600000001,
+      "y_top": 0.00147618196,
+      "dk": 3.56,
+      "df": 0.0,
+      "material": null
+    },
+    {
+      "name": "L2-GND",
+      "kind": "copper",
+      "is_metal": true,
+      "thickness": 1.800098e-05,
+      "y_bottom": 0.0013426109800000001,
+      "y_top": 0.0013606119600000001,
+      "dk": null,
+      "df": null,
+      "material": "annealed copper"
+    },
+    {
+      "name": "L2-GND/L3-3.3V-GND FR370HR",
+      "kind": "core",
+      "is_metal": false,
+      "thickness": 0.00115824,
+      "y_bottom": 0.00018437097999999999,
+      "y_top": 0.0013426109800000001,
+      "dk": 4.24,
+      "df": 0.0,
+      "material": null
+    },
+    {
+      "name": "L3-3.3V-GND",
+      "kind": "copper",
+      "is_metal": true,
+      "thickness": 1.800098e-05,
+      "y_bottom": 0.00016637,
+      "y_top": 0.00018437097999999999,
+      "dk": null,
+      "df": null,
+      "material": "annealed copper"
+    },
+    {
+      "name": "L3-3.3V-GND/L4-SIG FR370HR (2x106)",
+      "kind": "prepreg",
+      "is_metal": false,
+      "thickness": 0.00011556999999999999,
+      "y_bottom": 5.08e-05,
+      "y_top": 0.00016637,
+      "dk": 3.56,
+      "df": 0.0,
+      "material": null
+    },
+    {
+      "name": "L4-SIG",
+      "kind": "copper",
+      "is_metal": true,
+      "thickness": 3.8100000000000005e-05,
+      "y_bottom": 1.27e-05,
+      "y_top": 5.08e-05,
+      "dk": null,
+      "df": null,
+      "material": "annealed copper"
+    },
+    {
+      "name": "Bottom Solder Resist",
+      "kind": "soldermask",
+      "is_metal": false,
+      "thickness": 1.27e-05,
+      "y_bottom": 0.0,
+      "y_top": 1.27e-05,
+      "dk": 4.2,
+      "df": 0.0,
+      "material": null
+    }
+  ],
+  "notes": [
+    "4 copper layer(s) reached via the PREV/NEXT chain; 28 unused Altium slot(s) with placeholder defaults were ignored",
+    "Altium's Board6 stackup stores no loss tangent, so all 5 dielectric(s) imported as LOSSLESS; dielectric loss will be absent entirely. Set it explicitly before trusting any loss or insertion-loss result.",
+    "DIELCONST interpreted as specified at 1 GHz; Altium records no frequency",
+    "materials imported as isotropic and copper as smooth; Altium's stackup fields carry neither anisotropy nor roughness"
+  ]
+}
